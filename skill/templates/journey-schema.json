@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Journeys",
+  "type": "object",
+  "required": ["journeys"],
+  "properties": {
+    "journeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "stakeholder", "stories", "prototyped"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier (kebab-case)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable journey name"
+          },
+          "stakeholder": {
+            "type": "string",
+            "description": "ID of the primary stakeholder for this journey"
+          },
+          "stories": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "description": "List of user story IDs in this journey"
+          },
+          "prototyped": {
+            "type": "boolean",
+            "description": "True only for primary stakeholder journeys"
+          }
+        }
+      }
+    }
+  }
+}

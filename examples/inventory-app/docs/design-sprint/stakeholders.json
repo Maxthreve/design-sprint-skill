@@ -1,0 +1,41 @@
+{
+  "stakeholders": [
+    {
+      "id": "small-business-owner",
+      "name": "Small Business Owner",
+      "role": "Owner/operator of retail or wholesale business with 1-50 employees",
+      "primaryGoal": "Prevent stockouts and overstock situations to maximize profit margins",
+      "painPoints": [
+        "Loses sales when popular items run out unexpectedly",
+        "Ties up cash in slow-moving inventory sitting on shelves",
+        "Spends hours each week manually checking stock levels",
+        "Frequently discovers discrepancies between system counts and actual inventory",
+        "Struggles to identify which products need reordering before it's too late"
+      ],
+      "priority": "primary",
+      "impactScore": {
+        "pays": true,
+        "usesDaily": true,
+        "blockedWithout": true
+      }
+    },
+    {
+      "id": "store-employee",
+      "name": "Store Employee",
+      "role": "Staff member responsible for stocking shelves and receiving shipments",
+      "primaryGoal": "Complete inventory tasks quickly and accurately during shift",
+      "painPoints": [
+        "Paper-based counting is slow and error-prone",
+        "Hard to locate items in the warehouse without a system",
+        "Receiving shipments requires manual data entry that takes too long",
+        "No easy way to report damaged or missing items"
+      ],
+      "priority": "secondary",
+      "impactScore": {
+        "pays": false,
+        "usesDaily": true,
+        "blockedWithout": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "stories": [
+    {
+      "id": "US-001",
+      "stakeholder": "small-business-owner",
+      "story": "As a Small Business Owner, I want to see current stock levels for all my products at a glance, so that I can quickly identify items that need attention.",
+      "acceptanceCriteria": [
+        "Dashboard displays total product count and overall stock health percentage",
+        "Products below reorder threshold are highlighted with a visual indicator",
+        "Stock levels update within 5 seconds of any inventory change",
+        "Can filter view by category, supplier, or stock status"
+      ],
+      "journey": "monitor-and-restock"
+    },
+    {
+      "id": "US-002",
+      "stakeholder": "small-business-owner",
+      "story": "As a Small Business Owner, I want to receive alerts when stock falls below my defined thresholds, so that I can reorder before running out.",
+      "acceptanceCriteria": [
+        "Can set custom low-stock threshold per product",
+        "Alert appears on dashboard within 1 minute of threshold breach",
+        "Email notification sent for critical items (configurable)",
+        "Alert shows days of stock remaining based on sales velocity"
+      ],
+      "journey": "monitor-and-restock"
+    },
+    {
+      "id": "US-003",
+      "stakeholder": "small-business-owner",
+      "story": "As a Small Business Owner, I want to create purchase orders directly from low-stock alerts, so that I can restock efficiently without switching systems.",
+      "acceptanceCriteria": [
+        "One-click action from alert to pre-filled purchase order",
+        "Purchase order includes supplier info, last price paid, and suggested quantity",
+        "Can adjust quantities before confirming order",
+        "Order history accessible for reference and reordering"
+      ],
+      "journey": "monitor-and-restock"
+    },
+    {
+      "id": "US-004",
+      "stakeholder": "small-business-owner",
+      "story": "As a Small Business Owner, I want to generate inventory reports by date range and category, so that I can analyze trends and make purchasing decisions.",
+      "acceptanceCriteria": [
+        "Can select custom date range for report",
+        "Report includes stock turnover rate, carrying cost, and stockout incidents",
+        "Can export report as PDF or CSV",
+        "Comparison view shows current period vs previous period"
+      ],
+      "journey": "daily-operations"
+    },
+    {
+      "id": "US-005",
+      "stakeholder": "store-employee",
+      "story": "As a Store Employee, I want to count inventory using a mobile device with barcode scanning, so that I can complete counts faster and more accurately.",
+      "acceptanceCriteria": [
+        "Camera-based barcode scanning identifies products instantly",
+        "Can enter count quantity via number pad after scan",
+        "Running total of items counted displayed during session",
+        "Discrepancies between expected and counted flagged for review"
+      ],
+      "journey": "daily-operations"
+    },
+    {
+      "id": "US-006",
+      "stakeholder": "store-employee",
+      "story": "As a Store Employee, I want to receive and log incoming shipments by scanning items, so that inventory is updated immediately and accurately.",
+      "acceptanceCriteria": [
+        "Can scan items against a pending purchase order",
+        "System shows expected vs received quantities in real-time",
+        "Can flag damaged or incorrect items with notes",
+        "Shipment automatically closes when all items accounted for or manually confirmed"
+      ],
+      "journey": "daily-operations"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Stakeholders",
+  "type": "object",
+  "required": ["stakeholders"],
+  "properties": {
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role", "primaryGoal", "painPoints", "priority", "impactScore"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier (kebab-case)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name for this stakeholder type"
+          },
+          "role": {
+            "type": "string",
+            "description": "What this stakeholder does in relation to the product"
+          },
+          "primaryGoal": {
+            "type": "string",
+            "description": "The main outcome this stakeholder wants"
+          },
+          "painPoints": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Current frustrations or problems"
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["primary", "secondary"],
+            "description": "Derived from impact score, not declared"
+          },
+          "impactScore": {
+            "type": "object",
+            "required": ["pays", "usesDaily", "blockedWithout"],
+            "properties": {
+              "pays": { "type": "boolean" },
+              "usesDaily": { "type": "boolean" },
+              "blockedWithout": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

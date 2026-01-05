@@ -1,0 +1,328 @@
+# Design Sprint Skill
+
+**AI-facilitated design sprints that surface requirements through visual design before code is written.**
+
+<!-- Badges -->
+![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-blueviolet)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Phases](https://img.shields.io/badge/Phases-7-blue)
+
+---
+
+## The Problem
+
+Requirements are never complete until you design them.
+
+Traditional development workflows suffer from a fundamental timing problem:
+
+- **Edge cases discovered during implementation** - when they're expensive to fix
+- **Stakeholder misalignment** - everyone has a different mental model until they see something
+- **Architecture decisions made blind** - backend structure defined before UX flows are validated
+- **Incomplete user stories** - "As a user, I want to manage inventory" tells engineers nothing
+
+The result: rework, scope creep, and features that don't quite fit.
+
+---
+
+## The Solution
+
+A Claude Code skill that runs a condensed Google Ventures design sprint in hours instead of days.
+
+**Core insight:** The act of designing surfaces requirements. Visual prototypes force decisions about edge cases, error states, and user flows that would otherwise remain hidden until implementation.
+
+This skill orchestrates:
+
+- **7 structured phases** producing versioned artifacts
+- **Multi-agent debate** with stakeholder personas and expert critics
+- **Throwaway prototypes** that validate UX before any production code
+- **Human-in-the-loop decisions** with AI-generated context
+
+---
+
+## Quick Start
+
+### Installation
+
+```bash
+cp -r skill/ ~/.claude/skills/design-sprint/
+```
+
+### Usage
+
+In any Claude Code session:
+
+```
+/design-sprint
+```
+
+Claude detects the current phase and guides you through the sprint.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Orchestrator
+        SKILL[SKILL.md<br/>Phase Detection & Routing]
+    end
+
+    subgraph Phases
+        P1[1. Define Stakeholders]
+        P2[2. Write User Stories]
+        P3[3. Group Journeys]
+        P4[4. Sketch Options]
+        P5[5. Debate & Decide]
+        P6[6. Generate Prototype]
+        P7[7. Validate]
+    end
+
+    subgraph Artifacts
+        A1[stakeholders.json]
+        A2[user-stories.json]
+        A3[journeys.json]
+        A4[sketches/]
+        A5[decisions.json]
+        A6[prototype/]
+        A7[validation.json]
+    end
+
+    subgraph Multi-Agent Debate
+        SA[Stakeholder Agents<br/>Derived from stakeholders.json]
+        EA[Expert Agents<br/>Accessibility, Technical, Edge Cases]
+        DT[Debate Transcripts]
+    end
+
+    SKILL --> P1 --> A1
+    A1 --> P2 --> A2
+    A2 --> P3 --> A3
+    A3 --> P4 --> A4
+    A4 --> P5
+    P5 --> SA
+    P5 --> EA
+    SA --> DT
+    EA --> DT
+    DT --> A5
+    A5 --> P6 --> A6
+    A6 --> P7 --> A7
+```
+
+---
+
+## The 7 Phases
+
+| Phase | What Happens | Output Artifact |
+|-------|--------------|-----------------|
+| **1. Define Stakeholders** | Conversational discovery of who uses, pays for, and is affected by the product. Priorities derived from impact scoring. | `stakeholders.json` |
+| **2. Write User Stories** | For each primary stakeholder, explore goals and derive stories with testable acceptance criteria. | `user-stories.json` |
+| **3. Group Journeys** | Cluster related stories into end-to-end user journeys. Only primary stakeholder journeys get prototyped. | `journeys.json` |
+| **4. Sketch Options** | Divergent ideation: 3-5 different UX approaches per journey using ASCII wireframes and Mermaid flows. | `sketches/` |
+| **5. Debate & Decide** | Multi-agent debate evaluates each sketch. Stakeholder and expert agents critique; human makes final decision. | `decisions.json` |
+| **6. Generate Prototype** | Throwaway React prototype with browser defaults only. Functional fidelity, visual infidelity. | `prototype/` |
+| **7. Validate** | Human walkthrough, acceptance criteria check, edge case stress test. Prototype deleted after validation. | `validation.json` |
+
+---
+
+## Multi-Agent Debate
+
+The debate phase uses multiple AI agents to evaluate design options from different perspectives.
+
+### Stakeholder Agents
+
+Dynamically spawned from `stakeholders.json`. Each agent roleplays a captured stakeholder perspective:
+
+```
+You are roleplaying as: Small Business Owner
+Role: Primary user who manages inventory
+Primary Goal: Reduce time spent on stock management
+Pain Points: Manual spreadsheet updates, Stockouts from poor visibility
+
+Evaluate the proposed design from this perspective.
+Focus on: Does this solve my problems? What friction do I see?
+Be critical - surface concerns, don't rubber-stamp.
+```
+
+### Expert Agents
+
+Fixed set of domain experts providing red-team critique:
+
+| Expert | Focus Areas |
+|--------|-------------|
+| **Accessibility** | WCAG compliance, keyboard navigation, screen reader support, color contrast |
+| **Technical Feasibility** | Implementation complexity, performance concerns, data model implications |
+| **Edge Cases** | Error states, empty states, boundary conditions (0, 1, many, max) |
+
+### Debate Protocol
+
+1. Present sketch to all agents simultaneously
+2. **Round 1:** Each agent provides initial reaction
+3. **Round 2:** Agents respond to each other's concerns
+4. Transcript compiled for human review
+5. **Human decides** with full context
+
+Experts surface concerns only - no endorsements. This prevents false confidence and ensures critique is thorough.
+
+---
+
+## Example
+
+See `examples/inventory-app/` for a complete sprint output.
+
+**Excerpt from stakeholder discovery:**
+
+```json
+{
+  "stakeholders": [
+    {
+      "id": "small-business-owner",
+      "name": "Small Business Owner",
+      "role": "Primary user who manages inventory",
+      "primaryGoal": "Reduce time spent on stock management",
+      "painPoints": [
+        "Manual spreadsheet updates",
+        "Stockouts from poor visibility"
+      ],
+      "priority": "primary",
+      "impactScore": {
+        "pays": true,
+        "usesDaily": true,
+        "blockedWithout": true
+      }
+    }
+  ]
+}
+```
+
+**Excerpt from debate transcript:**
+
+```markdown
+### Small Business Owner
+The dashboard-first approach shows me everything at a glance, which I need
+when I'm checking stock between customer calls. But 3 clicks to reorder
+feels like too many - can we surface the reorder button directly?
+
+### Edge Case Expert
+What happens when a product has multiple warehouse locations? The current
+sketch assumes single-location inventory. Also: no handling for items
+with zero stock vs. items that are discontinued.
+```
+
+---
+
+## Design Principles
+
+**1. Design reveals requirements**
+The act of designing surfaces edge cases and business rules that would otherwise emerge during implementation - when they're expensive to fix.
+
+**2. Throwaway prototypes**
+React with browser defaults only. Functional fidelity, visual infidelity. Explicitly deleted after validation to prevent emotional attachment.
+
+**3. Human judgment preserved**
+Subagents debate and critique, but humans make final decisions. AI provides context; humans provide authority.
+
+**4. Trust-based adoption**
+No hard gates. Skills are available; developers choose to follow the process. The framework earns trust through value, not enforcement.
+
+---
+
+## Research Foundation
+
+This framework synthesizes research from multiple sources:
+
+- **Google Ventures Design Sprint** - 5-day process condensed for solo developers with AI facilitation
+- **ChatEval (2024)** - Multi-agent debate with diverse personas outperforms single-agent evaluation
+- **Anthropic Multi-Agent Research (2025)** - Orchestrator-worker pattern with clear task boundaries
+
+See [`docs/research-foundations.md`](docs/research-foundations.md) for detailed citations and methodology.
+
+---
+
+## Installation
+
+### Prerequisites
+
+- Claude Code CLI installed
+- Node.js 18+ (for prototype generation)
+
+### Steps
+
+1. **Copy the skill to your Claude skills directory:**
+
+   ```bash
+   cp -r skill/ ~/.claude/skills/design-sprint/
+   ```
+
+2. **Verify installation:**
+
+   ```bash
+   ls ~/.claude/skills/design-sprint/
+   # Should show: SKILL.md, phases/, templates/
+   ```
+
+3. **Start a sprint in any project:**
+
+   ```
+   /design-sprint
+   ```
+
+### Directory Structure
+
+```
+~/.claude/skills/design-sprint/
+├── SKILL.md                      # Orchestrator
+├── phases/
+│   ├── define-stakeholders.md
+│   ├── write-user-stories.md
+│   ├── group-journeys.md
+│   ├── sketch-options.md
+│   ├── debate-and-decide.md
+│   ├── generate-prototype.md
+│   └── validate-prototype.md
+└── templates/
+    ├── stakeholder-schema.json
+    ├── user-story-schema.json
+    └── journey-schema.json
+```
+
+### Output Location
+
+All sprint artifacts are saved to `docs/design-sprint/` in your project:
+
+```
+your-project/
+└── docs/
+    └── design-sprint/
+        ├── stakeholders.json
+        ├── user-stories.json
+        ├── journeys.json
+        ├── decisions.json
+        ├── validation.json
+        ├── sketches/
+        └── debates/
+```
+
+---
+
+## License
+
+MIT License
+
+Copyright (c) 2025
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

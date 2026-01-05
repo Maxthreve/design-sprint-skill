@@ -1,0 +1,10 @@
+{
+  "decisions": [
+    {
+      "journey": "monitor-and-restock",
+      "chosenSketch": "monitor-restock-02-dashboard",
+      "rationale": "The business owner's need to immediately see what requires attention outweighs the additional implementation complexity. The dashboard pattern aligns with the primary user story (US-001: see stock levels at a glance) and provides the fastest path to action for the reorder workflow (US-003). Key implementation requirements: cache aggregated metrics with 2-5 minute refresh, paginate alert panel to top 10 with link to full list, include ARIA landmarks and proper focus management, design empty/onboarding state for new users, handle missing sales velocity data gracefully.",
+      "debateTranscript": "debates/monitor-and-restock.md"
+    }
+  ]
+}

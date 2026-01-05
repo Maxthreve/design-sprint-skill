@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User Stories",
+  "type": "object",
+  "required": ["stories"],
+  "properties": {
+    "stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "stakeholder", "story", "acceptanceCriteria"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^US-[0-9]{3}$",
+            "description": "Unique identifier (US-001, US-002, etc.)"
+          },
+          "stakeholder": {
+            "type": "string",
+            "description": "ID of the stakeholder this story serves"
+          },
+          "story": {
+            "type": "string",
+            "description": "Classic format: As a [stakeholder], I want [action], so that [benefit]"
+          },
+          "acceptanceCriteria": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "description": "Testable conditions for story completion"
+          },
+          "journey": {
+            "type": "string",
+            "description": "ID of the journey this story belongs to (set during grouping phase)"
+          }
+        }
+      }
+    }
+  }
+}

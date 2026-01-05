@@ -1,0 +1,18 @@
+{
+  "journeys": [
+    {
+      "id": "monitor-and-restock",
+      "name": "Monitor Stock and Reorder Supplies",
+      "stakeholder": "small-business-owner",
+      "stories": ["US-001", "US-002", "US-003"],
+      "prototyped": true
+    },
+    {
+      "id": "daily-operations",
+      "name": "Daily Inventory Operations",
+      "stakeholder": "store-employee",
+      "stories": ["US-004", "US-005", "US-006"],
+      "prototyped": false
+    }
+  ]
+}
