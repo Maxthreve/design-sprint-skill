@@ -41,15 +41,27 @@ This skill orchestrates:
 
 ## Quick Start
 
-### Installation
+### Option 1: Interactive Installation
+
+Clone the repo and run:
+
+```
+/install
+```
+
+The skill will guide you through installation to `~/.claude/skills/design-sprint/`.
+
+### Option 2: Manual Installation
 
 ```bash
-cp -r skill/ ~/.claude/skills/design-sprint/
+git clone https://github.com/YOUR_USERNAME/design-sprint-skill.git
+cd design-sprint-skill
+cp -r .claude/skills/design-sprint ~/.claude/skills/
 ```
 
 ### Usage
 
-In any Claude Code session:
+After installation, restart Claude Code, then in any project:
 
 ```
 /design-sprint

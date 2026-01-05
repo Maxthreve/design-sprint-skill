@@ -78,3 +78,33 @@ validation.validated=true → Sprint complete, ready for implementation
 3. Stakeholders → test personas
 4. User stories → acceptance criteria
 5. Decisions → architectural rationale
+
+## Cookbook
+
+Based on what the user says, read and execute the appropriate workflow:
+
+| User says... | Execute workflow |
+|--------------|------------------|
+| "install design sprint" | `cookbook/install_workflow.md` |
+| "install the skill" | `cookbook/install_workflow.md` |
+
+## Skill Structure
+
+```
+.claude/skills/design-sprint/
+├── SKILL.md                 # This file (orchestrator)
+├── phases/                  # 7 phase skills
+│   ├── define-stakeholders.md
+│   ├── write-user-stories.md
+│   ├── group-journeys.md
+│   ├── sketch-options.md
+│   ├── debate-and-decide.md
+│   ├── generate-prototype.md
+│   └── validate-prototype.md
+├── templates/               # JSON schemas
+│   ├── stakeholder-schema.json
+│   ├── user-story-schema.json
+│   └── journey-schema.json
+└── cookbook/                # Workflow guides
+    └── install_workflow.md
+```
