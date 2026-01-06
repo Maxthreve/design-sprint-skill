@@ -261,14 +261,14 @@ See [`docs/research-foundations.md`](docs/research-foundations.md) for detailed 
 1. **Copy the skill to your Claude skills directory:**
 
    ```bash
-   cp -r skill/ ~/.claude/skills/design-sprint/
+   cp -r .claude/skills/design-sprint ~/.claude/skills/
    ```
 
 2. **Verify installation:**
 
    ```bash
    ls ~/.claude/skills/design-sprint/
-   # Should show: SKILL.md, phases/, templates/
+   # Should show: SKILL.md, phases/, templates/, cookbook/
    ```
 
 3. **Start a sprint in any project:**

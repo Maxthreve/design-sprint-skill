@@ -44,6 +44,7 @@ Options:
 ```bash
 mkdir -p ~/.claude/skills/design-sprint/phases
 mkdir -p ~/.claude/skills/design-sprint/templates
+mkdir -p ~/.claude/skills/design-sprint/cookbook
 ```
 
 5. Copy skill files:
@@ -51,6 +52,7 @@ mkdir -p ~/.claude/skills/design-sprint/templates
 cp .claude/skills/design-sprint/SKILL.md ~/.claude/skills/design-sprint/
 cp .claude/skills/design-sprint/phases/*.md ~/.claude/skills/design-sprint/phases/
 cp .claude/skills/design-sprint/templates/*.json ~/.claude/skills/design-sprint/templates/
+cp .claude/skills/design-sprint/cookbook/*.md ~/.claude/skills/design-sprint/cookbook/
 ```
 
 ### Step 3: Verify Installation
@@ -67,7 +69,7 @@ ls ~/.claude/skills/design-sprint/templates/
 find ~/.claude/skills/design-sprint -type f | wc -l
 ```
 
-Expected: 11 files (1 SKILL.md + 7 phases + 3 templates)
+Expected: 12 files (1 SKILL.md + 7 phases + 3 templates + 1 cookbook)
 
 ### Step 4: Restart Reminder
 
