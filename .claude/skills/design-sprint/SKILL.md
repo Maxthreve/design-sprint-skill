@@ -35,6 +35,7 @@ Run a condensed Google Ventures design sprint before implementation. Visual desi
 | 5. Debate & Decide | `decisions.json` | `phases/debate-and-decide.md` |
 | 6. Generate Prototype | `prototype/` | `phases/generate-prototype.md` |
 | 7. Validate | `validation.json` | `phases/validate-prototype.md` |
+| 8. Generate Summary | `sprint-summary.md` | `phases/generate-summary.md` |
 
 ## Directory Structure
 
@@ -47,6 +48,7 @@ docs/design-sprint/
 ├── journeys.json
 ├── decisions.json
 ├── validation.json
+├── sprint-summary.md     # Phase 8 output - consolidated reference
 ├── sketches/
 └── debates/
 ```
@@ -68,16 +70,25 @@ No sketches/             → Phase 4: sketch-options
 No decisions.json        → Phase 5: debate-and-decide
 No prototype/            → Phase 6: generate-prototype
 No validation.json       → Phase 7: validate-prototype
-validation.validated=true → Sprint complete, ready for implementation
+validation.validated=true, no sprint-summary.md → Phase 8: generate-summary
+sprint-summary.md exists → Sprint complete
 ```
 
 ## After Sprint Completion
 
-1. Delete `prototype/` directory (throwaway)
-2. Use artifacts as input for `superpowers:writing-plans`
-3. Stakeholders → test personas
-4. User stories → acceptance criteria
-5. Decisions → architectural rationale
+Use sprint artifacts to write comprehensive specs:
+
+1. **sprint-summary.md** - consolidated reference for spec writing
+2. **Use to inform:**
+   - styleguide.md (from design decisions + prototype patterns)
+   - architecture.md (from journeys + edge cases)
+   - app_spec.txt (from stories + acceptance criteria)
+3. **Artifacts available for reference:**
+   - stakeholders.json → user personas
+   - user-stories.json → feature requirements
+   - journeys.json → user flows
+   - decisions.json → UX rationale
+   - validation.json → edge cases to handle
 
 ## Cookbook
 
