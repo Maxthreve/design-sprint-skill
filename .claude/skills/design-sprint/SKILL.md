@@ -1,6 +1,6 @@
 ---
 name: design-sprint
-description: Use when starting new feature work before writing implementation code - orchestrates a condensed Google Ventures design sprint through 7 phases to surface requirements via visual design before building
+description: Use when starting new feature work before writing implementation code - orchestrates a condensed Google Ventures design sprint through 8 phases to surface requirements via visual design before building
 ---
 
 # Design Sprint
@@ -104,14 +104,15 @@ Based on what the user says, read and execute the appropriate workflow:
 ```
 .claude/skills/design-sprint/
 ├── SKILL.md                 # This file (orchestrator)
-├── phases/                  # 7 phase skills
+├── phases/                  # 8 phase skills
 │   ├── define-stakeholders.md
 │   ├── write-user-stories.md
 │   ├── group-journeys.md
 │   ├── sketch-options.md
 │   ├── debate-and-decide.md
 │   ├── generate-prototype.md
-│   └── validate-prototype.md
+│   ├── validate-prototype.md
+│   └── generate-summary.md
 ├── templates/               # JSON schemas
 │   ├── stakeholder-schema.json
 │   ├── user-story-schema.json

@@ -65,7 +65,8 @@ Check docs/design-sprint/ directory:
 5. No decisions.json        → Route to Phase 5: debate-and-decide
 6. No prototype/            → Route to Phase 6: generate-prototype
 7. No validation.json       → Route to Phase 7: validate-prototype
-8. validation.validated=true → Sprint complete
+8. validation.validated=true, no sprint-summary.md → Route to Phase 8: generate-summary
+9. sprint-summary.md exists → Sprint complete
 ```
 
 ### Why Artifact-Based State?
@@ -95,6 +96,8 @@ Phase 1: stakeholders.json
                                                 └──► Phase 6: prototype/
                                                           │
                                                           └──► Phase 7: validation.json
+                                                                    │
+                                                                    └──► Phase 8: sprint-summary.md
 ```
 
 ### Artifact Schemas
@@ -283,7 +286,8 @@ Validation Complete
 │   ├── sketch-options.md         # Phase 4
 │   ├── debate-and-decide.md      # Phase 5
 │   ├── generate-prototype.md     # Phase 6
-│   └── validate-prototype.md     # Phase 7
+│   ├── validate-prototype.md     # Phase 7
+│   └── generate-summary.md       # Phase 8
 └── templates/
     ├── stakeholder-schema.json
     ├── user-story-schema.json

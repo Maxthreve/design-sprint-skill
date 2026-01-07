@@ -9,9 +9,9 @@
 
 A Claude Code skill that runs condensed Google Ventures design sprints with multi-agent debate.
 
-### Skill Structure (12 files)
+### Skill Structure (13 files)
 - 1 orchestrator (SKILL.md)
-- 7 phase skills (define-stakeholders → validate-prototype)
+- 8 phase skills (define-stakeholders → generate-summary)
 - 3 JSON schemas (stakeholder, user-story, journey)
 - 1 cookbook workflow (install_workflow.md)
 
@@ -59,7 +59,7 @@ Ran `/pr-review-toolkit:review-pr`:
 | Use `.claude/skills/` structure | Matches damage-control pattern, enables `/install` command |
 | Include cookbook/ in installation | Installed skill references workflow files |
 | Anonymous attribution | User preference for portfolio |
-| Inventory app example | Realistic, demonstrates all 7 phases |
+| Inventory app example | Realistic, demonstrates all 8 phases |
 
 ---
 

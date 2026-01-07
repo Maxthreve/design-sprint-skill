@@ -5,7 +5,7 @@
 <!-- Badges -->
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-blueviolet)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Phases](https://img.shields.io/badge/Phases-7-blue)
+![Phases](https://img.shields.io/badge/Phases-8-blue)
 
 ---
 
@@ -32,7 +32,7 @@ A Claude Code skill that runs a condensed Google Ventures design sprint in hours
 
 This skill orchestrates:
 
-- **7 structured phases** producing versioned artifacts
+- **8 structured phases** producing versioned artifacts
 - **Multi-agent debate** with stakeholder personas and expert critics
 - **Throwaway prototypes** that validate UX before any production code
 - **Human-in-the-loop decisions** with AI-generated context
@@ -87,6 +87,7 @@ flowchart TB
         P5[5. Debate & Decide]
         P6[6. Generate Prototype]
         P7[7. Validate]
+        P8[8. Generate Summary]
     end
 
     subgraph Artifacts
@@ -97,6 +98,7 @@ flowchart TB
         A5[decisions.json]
         A6[prototype/]
         A7[validation.json]
+        A8[sprint-summary.md]
     end
 
     subgraph Multi-Agent Debate
@@ -117,11 +119,12 @@ flowchart TB
     DT --> A5
     A5 --> P6 --> A6
     A6 --> P7 --> A7
+    A7 --> P8 --> A8
 ```
 
 ---
 
-## The 7 Phases
+## The 8 Phases
 
 | Phase | What Happens | Output Artifact |
 |-------|--------------|-----------------|
@@ -132,6 +135,7 @@ flowchart TB
 | **5. Debate & Decide** | Multi-agent debate evaluates each sketch. Stakeholder and expert agents critique; human makes final decision. | `decisions.json` |
 | **6. Generate Prototype** | Throwaway React prototype with browser defaults only. Functional fidelity, visual infidelity. | `prototype/` |
 | **7. Validate** | Human walkthrough, acceptance criteria check, edge case stress test. Prototype deleted after validation. | `validation.json` |
+| **8. Generate Summary** | Consolidate all artifacts into a single reference document for implementation planning. | `sprint-summary.md` |
 
 ---
 
@@ -289,7 +293,8 @@ See [`docs/research-foundations.md`](docs/research-foundations.md) for detailed 
 │   ├── sketch-options.md
 │   ├── debate-and-decide.md
 │   ├── generate-prototype.md
-│   └── validate-prototype.md
+│   ├── validate-prototype.md
+│   └── generate-summary.md
 └── templates/
     ├── stakeholder-schema.json
     ├── user-story-schema.json

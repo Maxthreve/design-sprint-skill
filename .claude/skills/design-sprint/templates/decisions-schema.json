@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design Sprint Decisions",
+  "description": "Chosen design approaches from multi-agent debate",
+  "type": "object",
+  "required": ["decisions"],
+  "properties": {
+    "decisions": {
+      "type": "array",
+      "description": "List of design decisions per journey",
+      "items": {
+        "type": "object",
+        "required": ["journey", "chosenSketch", "rationale", "debateTranscript"],
+        "properties": {
+          "journey": {
+            "type": "string",
+            "description": "Journey ID (kebab-case)",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "chosenSketch": {
+            "type": "string",
+            "description": "Filename of chosen sketch (without .md extension)"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Human's stated rationale for the decision"
+          },
+          "debateTranscript": {
+            "type": "string",
+            "description": "Path to debate transcript markdown file"
+          }
+        }
+      }
+    }
+  }
+}

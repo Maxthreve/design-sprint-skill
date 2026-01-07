@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design Sprint Validation",
+  "description": "Prototype validation results and findings",
+  "type": "object",
+  "required": ["validated", "timestamp", "journeysValidated", "acceptanceCriteriaResults", "findings", "approvedBy"],
+  "properties": {
+    "validated": {
+      "type": "boolean",
+      "description": "Whether validation passed (no critical findings)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of validation"
+    },
+    "journeysValidated": {
+      "type": "array",
+      "description": "List of journey IDs that were validated",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
+    "acceptanceCriteriaResults": {
+      "type": "object",
+      "description": "Results per user story ID",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "enum": ["PASS", "PARTIAL", "FAIL"]
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "Issues discovered during validation",
+      "items": {
+        "type": "object",
+        "required": ["type", "journey", "description", "severity"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["edge_case", "usability", "missing", "bug"],
+            "description": "Category of finding"
+          },
+          "journey": {
+            "type": "string",
+            "description": "Journey ID where issue was found"
+          },
+          "description": {
+            "type": "string",
+            "description": "Clear description of the issue"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"],
+            "description": "Impact level of the finding"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "How the issue will be addressed"
+          }
+        }
+      }
+    },
+    "approvedBy": {
+      "type": "string",
+      "description": "Who approved the validation (usually 'human')"
+    }
+  }
+}

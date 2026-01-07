@@ -69,7 +69,7 @@ ls ~/.claude/skills/design-sprint/templates/
 find ~/.claude/skills/design-sprint -type f | wc -l
 ```
 
-Expected: 12 files (1 SKILL.md + 7 phases + 3 templates + 1 cookbook)
+Expected: 14 files (1 SKILL.md + 8 phases + 5 templates + 1 cookbook)
 
 ### Step 4: Restart Reminder
 
@@ -89,8 +89,8 @@ Present the installation summary:
 
 ### Files Installed
 - `SKILL.md` - Main orchestrator skill
-- `phases/` - 7 phase skills (define-stakeholders through validate-prototype)
-- `templates/` - 3 JSON schemas (stakeholder, user-story, journey)
+- `phases/` - 8 phase skills (define-stakeholders through generate-summary)
+- `templates/` - 5 JSON schemas (stakeholder, user-story, journey, decisions, validation)
 
 ### IMPORTANT
 
@@ -110,7 +110,7 @@ I want to run a design sprint for [your feature]
 
 ### What It Does
 
-The Design Sprint skill guides you through 7 phases:
+The Design Sprint skill guides you through 8 phases:
 1. Define Stakeholders
 2. Write User Stories
 3. Group Journeys
@@ -118,6 +118,7 @@ The Design Sprint skill guides you through 7 phases:
 5. Debate & Decide (multi-agent)
 6. Generate Prototype
 7. Validate Prototype
+8. Generate Summary
 
 Each phase produces structured JSON artifacts that feed into implementation planning.
 

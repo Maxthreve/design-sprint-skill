@@ -61,7 +61,7 @@ For questions about usage or design decisions:
 2. Clone your fork locally
 3. Install the skills to your Claude Code environment:
    ```bash
-   cp -r skill/* ~/.claude/skills/design-sprint/
+   cp -r .claude/skills/design-sprint/* ~/.claude/skills/design-sprint/
    ```
 
 ### Making Changes
