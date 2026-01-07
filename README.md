@@ -54,7 +54,7 @@ The skill will guide you through installation to `~/.claude/skills/design-sprint
 ### Option 2: Manual Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/design-sprint-skill.git
+git clone https://github.com/Maxthreve/design-sprint-skill.git
 cd design-sprint-skill
 cp -r .claude/skills/design-sprint ~/.claude/skills/
 ```
