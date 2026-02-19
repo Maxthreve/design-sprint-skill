@@ -151,6 +151,64 @@ One LLM generates, another evaluates, iterate until quality threshold.
 
 ---
 
+### 4. Claude 4.6 Agent Teams
+
+**Citation:**
+> Anthropic. (2026). Orchestrate teams of Claude Code sessions. *Claude Code Documentation*.
+
+**Documentation:** https://code.claude.com/docs/en/agent-teams
+
+**Release:** https://www.anthropic.com/news/claude-opus-4-6
+
+#### Key Capabilities
+
+1. **Direct inter-agent communication** - Unlike subagents that only report back to a main agent, Agent Teams teammates message each other directly, enabling genuine collaboration and debate.
+
+2. **Shared task lists** - All agents can see task status and claim available work, enabling self-coordination without bottleneck routing through a lead.
+
+3. **Independent context windows** - Each teammate operates in its own context window, preventing cross-contamination during divergent tasks (like sketch generation) while enabling rich communication during convergent tasks (like debate).
+
+4. **Model mixing** - Team leads can use Opus 4.6 for deep reasoning while teammates use Sonnet 4.6 for focused work at lower cost. This enables cost-effective multi-agent workflows.
+
+5. **Effort levels** - Claude 4.6 introduces four effort levels (`low`, `medium`, `high`, `max`), enabling per-agent effort tuning to balance quality against token spend.
+
+#### Application in This Framework
+
+Agent Teams are applied in three phases where multi-agent collaboration adds measurable value:
+
+| Phase | Agent Teams Usage | Why It Helps |
+|-------|-------------------|-------------|
+| 4. Sketch Options | Each teammate sketches with a different creative constraint | Eliminates anchoring bias — independent contexts produce genuinely different designs |
+| 5. Debate & Decide | Stakeholder + expert teammates debate directly | Real cross-agent dialogue vs simulated rounds with pasted responses |
+| 7. Validate | Reviewers share and build on each other's findings | Cross-pollinated validation — one finding triggers investigation by others |
+
+The framework extends Agent Teams patterns by:
+- Using creative constraints (Minimalist, Power User, Mobile-First, etc.) to maximize sketch divergence
+- Assigning word limits and "concerns only" instructions to keep debate focused
+- Having the lead compile formal debate transcripts from organic teammate exchanges
+- Falling back to subagents when Agent Teams are unavailable
+
+#### Relationship to ChatEval Research
+
+Agent Teams provide the infrastructure that ChatEval's multi-agent debate pattern theorized about:
+
+| ChatEval Principle | Subagent Implementation | Agent Teams Implementation |
+|:-------------------|:------------------------|:--------------------------|
+| Diverse personas | Different prompts, same mediation | Different contexts, direct communication |
+| Multi-round debate | Lead manually routes responses | Agents debate naturally, follow up on points |
+| Brief exchanges | Hard-capped at 2 rounds | Natural convergence — debate ends when concerns are surfaced |
+| Role assignment | Explicit in prompt | Explicit in prompt + independent context reinforces role |
+
+#### Opus 4.6 vs Sonnet 4.6 for Agent Roles
+
+Sonnet 4.6 scores within 1.2 percentage points of Opus 4.6 on SWE-bench Verified while costing 5x less. This enables a cost-effective tiering strategy:
+
+- **Opus 4.6** for team leads (synthesis, moderation, deep reasoning)
+- **Sonnet 4.6** for teammates (critique, sketching, focused review)
+- **Effort `medium`** for teammates, `high` for leads
+
+---
+
 ## Secondary Research Influences
 
 ### AgentOrchestra: Hierarchical Task Decomposition

@@ -74,6 +74,35 @@ validation.validated=true, no sprint-summary.md → Phase 8: generate-summary
 sprint-summary.md exists → Sprint complete
 ```
 
+## Model & Effort Recommendations
+
+Different phases benefit from different model and effort configurations. These are recommendations, not requirements.
+
+| Phase | Recommended Model | Effort | Rationale |
+|-------|-------------------|--------|-----------|
+| 1. Stakeholders | Sonnet 4.6 | `medium` | Conversational discovery, low reasoning demand |
+| 2. User Stories | Sonnet 4.6 | `medium` | Structured generation from clear inputs |
+| 3. Journeys | Sonnet 4.6 | `medium` | Pattern matching and grouping |
+| 4. Sketch Options | Sonnet 4.6 teammates | `high` | Creative ideation benefits from deeper thinking |
+| 5. Debate & Decide | Opus 4.6 lead, Sonnet 4.6 teammates | `high`/`medium` | Deep reasoning for synthesis; critique at lower cost |
+| 6. Prototype | Opus 4.6 | `high` | Code generation requires careful planning |
+| 7. Validate | Opus 4.6 lead, Sonnet 4.6 reviewers | `high`/`medium` | Critical analysis for lead; focused review for teammates |
+| 8. Summary | Sonnet 4.6 | `medium` | Compilation and formatting task |
+
+**Cost optimization:** Phases 1-3 and 8 use Sonnet 4.6 at `medium` effort (lowest cost). Phases 4-7 use Opus 4.6 where deep reasoning matters and Sonnet 4.6 for supporting agents. This balances quality against token spend.
+
+## Agent Teams
+
+Phases 4, 5, and 7 support **Agent Teams** for higher-quality multi-agent work. Agent Teams require `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to be enabled.
+
+| Phase | Agent Teams Usage | Benefit |
+|-------|-------------------|---------|
+| 4. Sketch Options | Each teammate sketches with a different creative constraint | Genuinely divergent designs from independent contexts |
+| 5. Debate & Decide | Stakeholder + expert teammates debate directly | Real cross-agent dialogue vs simulated rounds |
+| 7. Validate | Reviewers share and build on each other's findings | Cross-pollinated validation catches more issues |
+
+When Agent Teams are unavailable, each phase falls back to subagents or single-agent mode. See individual phase skills for details.
+
 ## After Sprint Completion
 
 Use sprint artifacts to write comprehensive specs:

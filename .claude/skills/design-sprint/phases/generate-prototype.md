@@ -14,6 +14,12 @@ Generate throwaway React prototype based on chosen sketches.
 - **Ugly:** Browser defaults only, no emotional attachment
 - **Throwaway:** Explicitly deleted after validation
 
+## Model Recommendations
+
+- **Recommended model:** Opus 4.6 (code generation benefits from deeper planning and larger output capacity)
+- **Effort level:** `high` (careful planning prevents rework)
+- **Output tokens:** Opus 4.6 supports 128K output tokens, enabling generation of complete prototypes with multiple journey components in fewer turns. Prefer generating all files for a journey in a single pass rather than splitting across multiple requests.
+
 ## Technology Stack
 
 - React (component structure mirrors UX hierarchy)

@@ -6,7 +6,11 @@
 
 ## Process
 
-Validate prototype with human walkthrough and subagent review.
+Validate prototype with human walkthrough and multi-agent review.
+
+This phase supports **Agent Teams** (preferred) and **Subagents** (fallback) for the automated review portion. The human walkthrough is always required regardless of mode.
+
+---
 
 ## Validation Steps
 
@@ -43,7 +47,56 @@ Ask probing questions:
 
 Record findings for each.
 
-### Step 4: Stakeholder Subagent Review
+### Step 4: Multi-Agent Review
+
+Re-consult stakeholder and expert agents with prototype context to surface concerns the human walkthrough might miss.
+
+---
+
+## Step 4 Mode A: Agent Teams Review (Preferred)
+
+Agent Teams enable reviewers to cross-pollinate findings — one reviewer's concern can trigger investigation by another, producing more thorough validation than isolated reviews.
+
+### Setup
+
+```
+Create an agent team to validate the design sprint prototype.
+
+Spawn these teammates:
+- One stakeholder reviewer per stakeholder in stakeholders.json
+- An accessibility reviewer
+- A technical feasibility reviewer
+- An edge case reviewer
+
+Use Sonnet for each teammate.
+
+Each teammate should:
+1. Read the prototype source code in prototype/src/
+2. Read the debate transcripts in docs/design-sprint/debates/ for context on what was decided
+3. Read decisions.json for the chosen approach and rationale
+4. Evaluate from their assigned perspective
+5. Share findings with other teammates - if one reviewer finds an issue, others should assess its impact from their perspective
+6. Report findings with severity ratings (critical/high/medium/low)
+```
+
+### Why Agent Teams Improve Validation
+
+| Subagent Review | Agent Teams Review |
+|:----------------|:-------------------|
+| Each reviewer reports findings in isolation | Reviewers share and build on each other's findings |
+| Accessibility concern stays accessibility-only | Accessibility concern triggers edge case reviewer to check related states |
+| No cross-domain analysis | Technical reviewer can confirm/deny feasibility of other reviewers' suggestions |
+| Fixed scope per reviewer | Reviewers can expand scope based on teammates' discoveries |
+
+### Model Recommendations
+
+- **Team lead:** Opus 4.6 (synthesizes findings across reviewers)
+- **Review teammates:** Sonnet 4.6 (sufficient for focused review, 5x lower cost)
+- **Effort level:** `high` for lead (critical synthesis), `medium` for teammates
+
+---
+
+## Step 4 Mode B: Subagent Review (Fallback)
 
 Re-spawn stakeholder subagents with prototype context:
 
@@ -59,6 +112,8 @@ Based on the prototype flows described below, evaluate:
 Prototype flows:
 {description of what the prototype does}
 ```
+
+---
 
 ## Findings Categories
 
@@ -83,6 +138,7 @@ Save to `docs/design-sprint/validation.json`:
   "validated": true,
   "timestamp": "2025-12-08T10:30:00Z",
   "journeysValidated": ["journey-id-1", "journey-id-2"],
+  "reviewMode": "agent-teams|subagents",
   "acceptanceCriteriaResults": {
     "US-001": {
       "criteria1": "PASS",
@@ -95,7 +151,8 @@ Save to `docs/design-sprint/validation.json`:
       "journey": "journey-id",
       "description": "Clear description of the issue",
       "severity": "medium",
-      "resolution": "How it will be addressed"
+      "resolution": "How it will be addressed",
+      "discoveredBy": "agent-name or human"
     }
   ],
   "approvedBy": "human"
@@ -123,7 +180,7 @@ If no critical findings:
 - All journeys walked through with human
 - Acceptance criteria checked
 - Edge cases probed
-- Stakeholder subagents re-consulted
+- Multi-agent review completed (Agent Teams or subagents)
 - Findings recorded with severity
 - validation.json saved
 - If validated: prototype deleted
@@ -132,10 +189,8 @@ If no critical findings:
 
 Sprint complete! Use artifacts for implementation:
 
-1. `stakeholders.json` → test personas
-2. `user-stories.json` → acceptance criteria
-3. `journeys.json` → feature scope
-4. `decisions.json` → architectural rationale
-5. `validation.json` → edge cases to handle
-
-Use `superpowers:writing-plans` to create implementation plan from these artifacts.
+1. `stakeholders.json` - test personas
+2. `user-stories.json` - acceptance criteria
+3. `journeys.json` - feature scope
+4. `decisions.json` - architectural rationale
+5. `validation.json` - edge cases to handle

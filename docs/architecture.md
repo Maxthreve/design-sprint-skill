@@ -6,23 +6,27 @@ Technical deep dive into the Design Sprint Skills Framework.
 
 The framework implements a **condensed Google Ventures design sprint** as a set of Claude Code skills. It uses an orchestrator-worker pattern where a lightweight coordinator routes work to specialized phase skills based on artifact state.
 
+With Claude 4.6, the framework leverages **Agent Teams** for phases requiring multi-agent collaboration (sketch divergence, debate, validation), **model-specific effort levels** for cost optimization, and **Sonnet 4.6/Opus 4.6 tiering** to balance quality against token spend.
+
 ## Orchestrator-Worker Pattern
 
 ### Why This Pattern?
 
 Traditional monolithic skills become unwieldy at scale. By separating concerns:
 
-1. **Orchestrator** (`SKILL.md`) - Lightweight coordinator (~80 lines)
+1. **Orchestrator** (`SKILL.md`) - Lightweight coordinator (~150 lines)
    - Detects current sprint state
    - Routes to appropriate phase skill
    - Never produces artifacts directly
    - Handles phase transitions
+   - Recommends model/effort per phase
 
 2. **Phase Workers** (`phases/*.md`) - Specialized skills
    - Each handles one discrete phase
    - Produces exactly one artifact type
    - Clear trigger conditions
    - Explicit completion criteria
+   - Supports Agent Teams where beneficial
 
 This mirrors how Anthropic's multi-agent research recommends structuring complex workflows: clear task boundaries, minimal state sharing, and explicit handoffs.
 
@@ -121,9 +125,200 @@ All artifacts are JSON with defined schemas (`templates/*.json`). This enables:
 | 6 | `prototype/` | Throwaway React app |
 | 7 | `validation.json` | Final sign-off and findings |
 
-## Subagent Spawning for Debate
+---
 
-Phase 5 (Debate and Decide) implements **multi-agent debate** to evaluate sketch options. This is the most architecturally complex phase.
+## Agent Teams Architecture
+
+Phases 4, 5, and 7 leverage Claude Code's **Agent Teams** feature for genuine multi-agent collaboration. Agent Teams differ from subagents in a critical way: teammates communicate directly with each other, enabling real discussion rather than mediated rounds.
+
+### Agent Teams vs Subagents
+
+```
+SUBAGENT PATTERN (Fallback)              AGENT TEAMS PATTERN (Preferred)
+┌──────────┐                             ┌──────────┐
+│   Lead   │                             │   Lead   │
+│ (Router) │                             │(Moderator│
+└────┬─────┘                             └────┬─────┘
+     │                                        │
+     ├──► Agent A ──► Result                  ├──► Agent A ◄──► Agent B
+     │                  │                     │       ▲            ▲
+     ├──► Agent B ──► Result                  │       │            │
+     │                  │                     ├──► Agent C ◄──► Agent D
+     └──► Agent C ──► Result                  │
+                        │                     │  Agents message each other
+     Lead pastes results                      │  directly. Lead moderates.
+     into Round 2 prompts                     └──► Compile transcript
+```
+
+| Aspect | Subagents | Agent Teams |
+|:-------|:----------|:------------|
+| Communication | Report to lead only | Message each other directly |
+| Coordination | Lead manages all routing | Shared task list, self-coordination |
+| Context | Results summarized back | Each agent has full context window |
+| Debate quality | Simulated (lead pastes responses) | Genuine (direct cross-agent dialogue) |
+| Token cost | Lower (results summarized) | Higher (each agent is separate instance) |
+| Best for | Focused tasks, limited budget | Collaboration requiring real discussion |
+
+### Where Agent Teams Are Used
+
+#### Phase 4: Divergent Sketching
+
+```
+┌─────────────────────────────────────────────────┐
+│              SKETCH TEAM LEAD                    │
+│    Coordinates, ensures output quality           │
+└─────────────────────────────────────────────────┘
+        │ spawn with creative constraints
+        ▼
+┌─────────────────────────────────────────────────┐
+│          SKETCH TEAMMATES (5 agents)             │
+│                                                   │
+│  ┌────────────┐  ┌────────────┐  ┌────────────┐ │
+│  │ Minimalist │  │ Power User │  │Mobile-First│ │
+│  │ (fewest    │  │ (max       │  │ (thumb-    │ │
+│  │  clicks)   │  │  capability│  │  friendly) │ │
+│  └────────────┘  └────────────┘  └────────────┘ │
+│  ┌────────────┐  ┌────────────┐                  │
+│  │  Wizard    │  │Search-First│                  │
+│  │ (guided    │  │ (find then │                  │
+│  │  steps)    │  │  act)      │                  │
+│  └────────────┘  └────────────┘                  │
+│                                                   │
+│  Each teammate works independently in its own     │
+│  context window. No cross-contamination.          │
+└─────────────────────────────────────────────────┘
+```
+
+**Why this matters:** A single agent generating 5 sketches sequentially suffers from anchoring bias — later sketches are influenced by earlier ones. With Agent Teams, each sketch comes from an independent context, producing genuinely different approaches.
+
+#### Phase 5: Multi-Agent Debate
+
+```
+┌─────────────────────────────────────────────────┐
+│              DEBATE TEAM LEAD                    │
+│    Moderates debate, compiles transcript         │
+└─────────────────────────────────────────────────┘
+        │ spawn
+        ▼
+┌─────────────────────────────────────────────────┐
+│          DEBATE TEAMMATES                        │
+│                                                   │
+│  ┌──────────┐  ◄──message──►  ┌──────────┐     │
+│  │Stakeholder│                │Accessiblty│     │
+│  │  Agent A  │  ◄──message──► │  Expert   │     │
+│  └──────────┘                └──────────┘      │
+│       ▲                           ▲             │
+│       │ message                   │ message     │
+│       ▼                           ▼             │
+│  ┌──────────┐  ◄──message──►  ┌──────────┐     │
+│  │Technical │                │Edge Case  │     │
+│  │  Expert  │                │  Expert   │     │
+│  └──────────┘                └──────────┘      │
+│                                                   │
+│  Genuine debate: agents challenge each other      │
+│  directly instead of through mediated rounds.     │
+└─────────────────────────────────────────────────┘
+```
+
+**Why this matters:** The original subagent approach simulates debate by having the lead paste Round 1 responses into Round 2 prompts. With Agent Teams, agents message each other directly — the Accessibility Expert can ask the Technical Expert "is ARIA-based focus management actually feasible here?" and get a direct response.
+
+#### Phase 7: Cross-Pollinated Validation
+
+```
+┌─────────────────────────────────────────────────┐
+│            VALIDATION TEAM LEAD                  │
+│    Synthesizes findings across all reviewers     │
+└─────────────────────────────────────────────────┘
+        │ spawn
+        ▼
+┌─────────────────────────────────────────────────┐
+│        VALIDATION TEAMMATES                      │
+│                                                   │
+│  Stakeholder reviewer finds: "scroll confusion"  │
+│       │ shares finding                           │
+│       ▼                                          │
+│  Edge case reviewer checks: "scroll at 1000     │
+│  items? At mobile viewport?"                     │
+│       │ shares expanded finding                  │
+│       ▼                                          │
+│  Technical reviewer confirms: "virtualized       │
+│  lists solve this at implementation"             │
+│                                                   │
+│  Findings compound across reviewers.             │
+└─────────────────────────────────────────────────┘
+```
+
+**Why this matters:** With subagents, each reviewer reports findings in isolation. With Agent Teams, one reviewer's finding triggers investigation by others, producing richer, cross-domain analysis.
+
+---
+
+## Model Selection Strategy
+
+Claude 4.6 introduces a meaningful choice between Opus 4.6 and Sonnet 4.6. Sonnet 4.6 scores within 1.2 percentage points of Opus 4.6 on SWE-bench Verified while costing 5x less.
+
+### Per-Phase Model Allocation
+
+```
+┌─────────────────────────────────────────────────┐
+│  SONNET 4.6 PHASES (Lower cost, sufficient)     │
+│                                                   │
+│  Phase 1: Stakeholder Discovery  (conversational)│
+│  Phase 2: User Stories           (structured)    │
+│  Phase 3: Journey Grouping       (pattern match) │
+│  Phase 8: Sprint Summary         (compilation)   │
+└─────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────┐
+│  OPUS 4.6 LEAD + SONNET 4.6 TEAMMATES           │
+│                                                   │
+│  Phase 4: Sketch Options     (Opus lead,         │
+│           Sonnet teammates)   creative work)     │
+│  Phase 5: Debate & Decide   (Opus synthesis,     │
+│           Sonnet critique)    deep reasoning)    │
+│  Phase 7: Validate           (Opus synthesis,    │
+│           Sonnet reviewers)   critical analysis) │
+└─────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────┐
+│  OPUS 4.6 SOLO (Deep reasoning required)         │
+│                                                   │
+│  Phase 6: Generate Prototype (code generation,   │
+│           128K output tokens for complete         │
+│           prototype in fewer turns)              │
+└─────────────────────────────────────────────────┘
+```
+
+### Effort Level Strategy
+
+Claude 4.6 introduces four effort levels: `low`, `medium`, `high` (default), `max`.
+
+| Effort Level | When to Use | Sprint Phases |
+|:-------------|:-----------|:-------------|
+| `medium` | Conversational, structured, compilation tasks | Phases 1-3, 8 |
+| `high` | Creative ideation, code generation, critical analysis | Phases 4-7 (leads) |
+| `medium` | Focused critique within a clear persona/role | Phases 4-5, 7 (teammates) |
+| `max` | Reserved for unusually complex sprints with many stakeholders | Rarely needed |
+
+### Cost Optimization
+
+A typical sprint with Agent Teams:
+
+| Phase | Agents | Model | Relative Cost |
+|:------|:-------|:------|:-------------|
+| 1-3 | 1 | Sonnet medium | Low |
+| 4 | 1 lead + 5 teammates | Opus + Sonnet | Medium |
+| 5 | 1 lead + 5-6 teammates | Opus + Sonnet | Medium-High |
+| 6 | 1 | Opus high | Medium |
+| 7 | 1 lead + 5-6 teammates | Opus + Sonnet | Medium-High |
+| 8 | 1 | Sonnet medium | Low |
+
+Agent Teams phases (4, 5, 7) cost more due to multiple context windows. The trade-off: significantly higher quality divergence, debate, and validation.
+
+---
+
+## Subagent Spawning for Debate (Fallback)
+
+When Agent Teams are unavailable, Phase 5 falls back to the traditional subagent approach.
 
 ### Subagent Types
 
@@ -154,7 +349,7 @@ Three fixed expert personas provide domain-specific critique:
 | Technical Feasibility | Implementation complexity, performance, data model |
 | Edge Cases | Error states, empty states, boundary conditions |
 
-### Debate Protocol
+### Debate Protocol (Subagent Mode)
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -199,10 +394,12 @@ Three fixed expert personas provide domain-specific critique:
 
 Research shows diverse personas prevent groupthink and surface concerns a single evaluator might miss. Key design decisions:
 
-1. **Brief rounds (2 max)** - Prevents cost spiral from unbounded debate
+1. **Brief rounds (2 max for subagents)** - Prevents cost spiral from unbounded debate
 2. **Concerns only** - Experts surface problems, not endorsements (avoids false confidence)
 3. **Human as judge** - AI debates, human decides (preserves authority)
 4. **Transcripts saved** - Full audit trail for later review
+
+---
 
 ## Why Throwaway Prototypes
 
@@ -245,6 +442,14 @@ React chosen because:
 3. **Vite provides instant setup** - `npm create vite@latest`
 4. **Easy to throw away** - No complex build system to untangle
 
+### Prototype Generation with 128K Output
+
+Opus 4.6 supports 128K output tokens, enabling more comprehensive prototype generation:
+
+- Complete journey components generated in a single pass
+- Less need to split generation across multiple API calls
+- Better coherence across files when the entire prototype can be planned at once
+
 ### Post-Validation Flow
 
 ```
@@ -283,10 +488,10 @@ Validation Complete
 │   ├── define-stakeholders.md    # Phase 1
 │   ├── write-user-stories.md     # Phase 2
 │   ├── group-journeys.md         # Phase 3
-│   ├── sketch-options.md         # Phase 4
-│   ├── debate-and-decide.md      # Phase 5
+│   ├── sketch-options.md         # Phase 4 (Agent Teams support)
+│   ├── debate-and-decide.md      # Phase 5 (Agent Teams support)
 │   ├── generate-prototype.md     # Phase 6
-│   ├── validate-prototype.md     # Phase 7
+│   ├── validate-prototype.md     # Phase 7 (Agent Teams support)
 │   └── generate-summary.md       # Phase 8
 └── templates/
     ├── stakeholder-schema.json
@@ -316,7 +521,7 @@ project/
 
 ## Extension Points
 
-### Adding New Expert Subagents
+### Adding New Expert Agents
 
 To add domain-specific experts, edit `phases/debate-and-decide.md`:
 
@@ -330,6 +535,16 @@ You are a security engineer. Evaluate this design for:
 Surface concerns only. No endorsements. 100 words max.
 \`\`\`
 ```
+
+When using Agent Teams, add the expert as another teammate in the spawn prompt. When using subagents, add it as another subagent invocation.
+
+### Custom Creative Constraints for Sketching
+
+The default constraint set (Minimalist, Power User, Mobile-First, Wizard, Search-First) can be adjusted per domain. Edit `phases/sketch-options.md` to replace constraints, or override them in the Agent Teams spawn prompt:
+
+- **Developer tools:** Replace Mobile-First with Keyboard-First
+- **Analytics products:** Replace Wizard with Dashboard-First
+- **E-commerce:** Replace Search-First with Browse-First
 
 ### Custom Artifact Schemas
 

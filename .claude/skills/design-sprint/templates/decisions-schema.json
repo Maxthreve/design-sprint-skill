@@ -28,6 +28,11 @@
           "debateTranscript": {
             "type": "string",
             "description": "Path to debate transcript markdown file"
+          },
+          "debateMode": {
+            "type": "string",
+            "enum": ["agent-teams", "subagents"],
+            "description": "Whether debate used Agent Teams or subagents"
           }
         }
       }

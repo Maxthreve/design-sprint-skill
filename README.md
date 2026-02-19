@@ -33,9 +33,11 @@ A Claude Code skill that runs a condensed Google Ventures design sprint in hours
 This skill orchestrates:
 
 - **8 structured phases** producing versioned artifacts
+- **Agent Teams** for genuine multi-agent debate, divergent sketching, and cross-pollinated validation
 - **Multi-agent debate** with stakeholder personas and expert critics
 - **Throwaway prototypes** that validate UX before any production code
 - **Human-in-the-loop decisions** with AI-generated context
+- **Model tiering** with Opus 4.6 for deep reasoning and Sonnet 4.6 for cost-effective agent work
 
 ---
 
@@ -139,13 +141,25 @@ flowchart TB
 
 ---
 
-## Multi-Agent Debate
+## Agent Teams & Multi-Agent Collaboration
+
+The framework leverages Claude Code's **Agent Teams** feature (Opus 4.6+) across three phases. Agent Teams enable teammates to communicate directly with each other, producing higher-quality collaboration than traditional subagents.
+
+### Where Agent Teams Are Used
+
+| Phase | What Agent Teams Do | Why It Helps |
+|-------|---------------------|-------------|
+| **4. Sketch Options** | 5 teammates each sketch with a different creative constraint (Minimalist, Power User, Mobile-First, Wizard, Search-First) | Independent contexts eliminate anchoring bias — genuinely different designs |
+| **5. Debate & Decide** | Stakeholder + expert teammates debate sketches directly | Real cross-agent dialogue instead of simulated rounds |
+| **7. Validate** | Reviewers share and build on each other's findings | One reviewer's concern triggers investigation by others |
+
+Agent Teams require `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to be enabled. When unavailable, each phase falls back to subagents or single-agent mode.
+
+### Multi-Agent Debate (Phase 5)
 
 The debate phase uses multiple AI agents to evaluate design options from different perspectives.
 
-### Stakeholder Agents
-
-Dynamically spawned from `stakeholders.json`. Each agent roleplays a captured stakeholder perspective:
+**Stakeholder Agents** - Dynamically spawned from `stakeholders.json`:
 
 ```
 You are roleplaying as: Small Business Owner
@@ -158,9 +172,7 @@ Focus on: Does this solve my problems? What friction do I see?
 Be critical - surface concerns, don't rubber-stamp.
 ```
 
-### Expert Agents
-
-Fixed set of domain experts providing red-team critique:
+**Expert Agents** - Fixed set providing red-team critique:
 
 | Expert | Focus Areas |
 |--------|-------------|
@@ -168,8 +180,13 @@ Fixed set of domain experts providing red-team critique:
 | **Technical Feasibility** | Implementation complexity, performance concerns, data model implications |
 | **Edge Cases** | Error states, empty states, boundary conditions (0, 1, many, max) |
 
-### Debate Protocol
+**Debate Protocol (Agent Teams):**
+1. Lead spawns stakeholder + expert teammates
+2. Teammates evaluate sketches independently, then debate directly
+3. Lead moderates and compiles transcript
+4. **Human decides** with full context
 
+**Debate Protocol (Subagent fallback):**
 1. Present sketch to all agents simultaneously
 2. **Round 1:** Each agent provides initial reaction
 3. **Round 2:** Agents respond to each other's concerns
@@ -177,6 +194,17 @@ Fixed set of domain experts providing red-team critique:
 5. **Human decides** with full context
 
 Experts surface concerns only - no endorsements. This prevents false confidence and ensures critique is thorough.
+
+### Model & Cost Strategy
+
+Different phases use different models to balance quality against cost:
+
+| Phases | Model | Effort | Rationale |
+|--------|-------|--------|-----------|
+| 1-3, 8 | Sonnet 4.6 | `medium` | Conversational/structured tasks don't need Opus |
+| 4, 5, 7 (leads) | Opus 4.6 | `high` | Synthesis and moderation need deep reasoning |
+| 4, 5, 7 (teammates) | Sonnet 4.6 | `medium` | Focused critique is sufficient with Sonnet |
+| 6 | Opus 4.6 | `high` | Code generation benefits from 128K output tokens |
 
 ---
 
@@ -234,7 +262,7 @@ The act of designing surfaces edge cases and business rules that would otherwise
 React with browser defaults only. Functional fidelity, visual infidelity. Explicitly deleted after validation to prevent emotional attachment.
 
 **3. Human judgment preserved**
-Subagents debate and critique, but humans make final decisions. AI provides context; humans provide authority.
+Agent teams debate and critique, but humans make final decisions. AI provides context; humans provide authority.
 
 **4. Trust-based adoption**
 No hard gates. Skills are available; developers choose to follow the process. The framework earns trust through value, not enforcement.
@@ -248,6 +276,7 @@ This framework synthesizes research from multiple sources:
 - **Google Ventures Design Sprint** - 5-day process condensed for solo developers with AI facilitation
 - **ChatEval (2024)** - Multi-agent debate with diverse personas outperforms single-agent evaluation
 - **Anthropic Multi-Agent Research (2025)** - Orchestrator-worker pattern with clear task boundaries
+- **Claude 4.6 Agent Teams (2026)** - Native multi-agent orchestration with direct inter-agent communication
 
 See [`docs/research-foundations.md`](docs/research-foundations.md) for detailed citations and methodology.
 

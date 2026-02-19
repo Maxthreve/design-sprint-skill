@@ -65,6 +65,11 @@
         }
       }
     },
+    "reviewMode": {
+      "type": "string",
+      "enum": ["agent-teams", "subagents"],
+      "description": "Whether multi-agent review used Agent Teams or subagents"
+    },
     "approvedBy": {
       "type": "string",
       "description": "Who approved the validation (usually 'human')"
