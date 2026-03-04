@@ -2,7 +2,7 @@
 
 ## Trigger
 
-`decisions.json` exists, no `prototype/` directory exists.
+`docs/design-sprint/decisions.json` exists, no `docs/design-sprint/prototype/` directory exists.
 
 ## Process
 
@@ -23,8 +23,10 @@ Generate throwaway React prototype based on chosen sketches.
 
 ## Directory Structure
 
+Prototype lives inside the sprint output directory:
+
 ```
-prototype/
+docs/design-sprint/prototype/
 ├── package.json
 ├── index.html
 ├── vite.config.js
@@ -150,7 +152,7 @@ npm run dev
 
 ## Completion Criteria
 
-- prototype/ directory created
+- `docs/design-sprint/prototype/` directory created
 - package.json with minimal dependencies
 - One component per prototyped journey
 - Components implement chosen sketch flows

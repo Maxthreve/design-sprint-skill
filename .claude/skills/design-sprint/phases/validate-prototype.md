@@ -2,7 +2,7 @@
 
 ## Trigger
 
-`prototype/` directory exists, no `docs/design-sprint/validation.json` exists.
+`docs/design-sprint/prototype/` directory exists, no `docs/design-sprint/validation.json` exists.
 
 ## Process
 
@@ -115,7 +115,7 @@ If no critical findings:
 
 ## Post-Validation Cleanup
 
-1. Delete prototype: `rm -rf prototype/`
+1. Delete prototype: `rm -rf docs/design-sprint/prototype/`
 2. Announce: "Design sprint complete. Artifacts ready for implementation planning."
 
 ## Completion Criteria
@@ -128,14 +128,6 @@ If no critical findings:
 - validation.json saved
 - If validated: prototype deleted
 
-## Next Steps
+## Next Phase
 
-Sprint complete! Use artifacts for implementation:
-
-1. `stakeholders.json` → test personas
-2. `user-stories.json` → acceptance criteria
-3. `journeys.json` → feature scope
-4. `decisions.json` → architectural rationale
-5. `validation.json` → edge cases to handle
-
-Use `superpowers:writing-plans` to create implementation plan from these artifacts.
+Proceed to Phase 8: Generate Summary (`phases/generate-summary.md`)

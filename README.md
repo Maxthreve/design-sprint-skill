@@ -298,7 +298,9 @@ See [`docs/research-foundations.md`](docs/research-foundations.md) for detailed 
 └── templates/
     ├── stakeholder-schema.json
     ├── user-story-schema.json
-    └── journey-schema.json
+    ├── journey-schema.json
+    ├── decisions-schema.json
+    └── validation-schema.json
 ```
 
 ### Output Location

@@ -110,10 +110,8 @@ All detailed artifacts are in `docs/design-sprint/`:
 
 ## Next Steps
 
-Sprint complete! Use this summary to write:
+Sprint complete! Announce to the user:
 
-1. **styleguide.md** - informed by design decisions and prototype patterns
-2. **architecture.md** - informed by journeys and edge cases
-3. **app_spec.txt** - informed by stories and acceptance criteria
+> **Design sprint complete.** All discoveries are consolidated in `docs/design-sprint/sprint-summary.md`. Use this as a reference when planning implementation — it captures stakeholders, user stories, design decisions, and edge cases discovered during the sprint.
 
-The sprint artifacts provide the discovery work; the comprehensive specs provide the single source of truth for implementation.
+The sprint artifacts in `docs/design-sprint/` provide the discovery foundation for writing implementation specs, defining architecture, and building features.

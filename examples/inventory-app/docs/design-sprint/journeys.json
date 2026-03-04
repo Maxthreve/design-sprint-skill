@@ -8,10 +8,17 @@
       "prototyped": true
     },
     {
+      "id": "analyze-and-report",
+      "name": "Analyze Inventory Trends and Generate Reports",
+      "stakeholder": "small-business-owner",
+      "stories": ["US-004"],
+      "prototyped": false
+    },
+    {
       "id": "daily-operations",
       "name": "Daily Inventory Operations",
       "stakeholder": "store-employee",
-      "stories": ["US-004", "US-005", "US-006"],
+      "stories": ["US-005", "US-006"],
       "prototyped": false
     }
   ]

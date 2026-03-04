@@ -46,7 +46,7 @@
         "Can export report as PDF or CSV",
         "Comparison view shows current period vs previous period"
       ],
-      "journey": "daily-operations"
+      "journey": "analyze-and-report"
     },
     {
       "id": "US-005",

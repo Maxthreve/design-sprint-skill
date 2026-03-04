@@ -62,6 +62,8 @@ docs/design-sprint/
 
 ## Phase Detection
 
+All paths relative to `docs/design-sprint/`:
+
 ```
 No stakeholders.json     → Phase 1: define-stakeholders
 No user-stories.json     → Phase 2: write-user-stories
@@ -90,6 +92,23 @@ Use sprint artifacts to write comprehensive specs:
    - decisions.json → UX rationale
    - validation.json → edge cases to handle
 
+## Error Recovery
+
+Since state is artifact-based, any phase can be redone by deleting its output artifact and re-running the sprint:
+
+| To redo... | Delete... |
+|-----------|-----------|
+| Phase 1: Stakeholders | `docs/design-sprint/stakeholders.json` (and all downstream artifacts) |
+| Phase 2: User Stories | `docs/design-sprint/user-stories.json` (and all downstream) |
+| Phase 3: Journeys | `docs/design-sprint/journeys.json` (and all downstream) |
+| Phase 4: Sketches | `docs/design-sprint/sketches/` directory |
+| Phase 5: Decisions | `docs/design-sprint/decisions.json` + `docs/design-sprint/debates/` |
+| Phase 6: Prototype | `docs/design-sprint/prototype/` directory |
+| Phase 7: Validation | `docs/design-sprint/validation.json` |
+| Phase 8: Summary | `docs/design-sprint/sprint-summary.md` |
+
+**Important:** Redoing an early phase invalidates all downstream artifacts. Delete them too or they will be stale.
+
 ## Cookbook
 
 Based on what the user says, read and execute the appropriate workflow:
@@ -98,6 +117,7 @@ Based on what the user says, read and execute the appropriate workflow:
 |--------------|------------------|
 | "install design sprint" | `cookbook/install_workflow.md` |
 | "install the skill" | `cookbook/install_workflow.md` |
+| "redo phase", "restart phase" | `cookbook/redo_phase_workflow.md` |
 
 ## Skill Structure
 
@@ -116,7 +136,9 @@ Based on what the user says, read and execute the appropriate workflow:
 ├── templates/               # JSON schemas
 │   ├── stakeholder-schema.json
 │   ├── user-story-schema.json
-│   └── journey-schema.json
+│   ├── journey-schema.json
+│   ├── decisions-schema.json
+│   └── validation-schema.json
 └── cookbook/                # Workflow guides
     └── install_workflow.md
 ```

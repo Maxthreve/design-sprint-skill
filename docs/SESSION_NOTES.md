@@ -1,7 +1,7 @@
 # Session Notes: Design Sprint Skill Packaging
 
 **Date:** 2026-01-05
-**Goal:** Package design-sprint skill for Airtable job application + open source sharing
+**Goal:** Package design-sprint skill for open source sharing
 
 ---
 
@@ -80,17 +80,6 @@ ba37fcc Package design-sprint skill for public release
 git remote add origin git@github.com:YOUR_USERNAME/design-sprint-skill.git
 git push -u origin main
 ```
-
----
-
-## Portfolio Highlights
-
-For Airtable application, emphasize:
-
-1. **Multi-agent AI architecture** - Orchestrator-worker pattern with stakeholder personas + expert critics
-2. **Research-backed** - ChatEval (ICLR 2024), Anthropic multi-agent patterns
-3. **0-to-1 product** - Built novel AI workflow from scratch
-4. **Complete example** - Shows full sprint output, not just theory
 
 ---
 

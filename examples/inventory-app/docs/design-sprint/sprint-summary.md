@@ -56,16 +56,25 @@ Flow:
 5. Adjust quantities if needed and confirm order
 6. Order added to history for reference
 
+### Analyze Inventory Trends and Generate Reports (prototyped: no)
+**Stakeholder:** Small Business Owner
+**Stories:** US-004
+
+Flow:
+1. Select date range and category filters
+2. View stock turnover, carrying cost, and stockout metrics
+3. Compare current period vs previous period
+4. Export report as PDF or CSV
+
 ### Daily Inventory Operations (prototyped: no)
 **Stakeholder:** Store Employee
-**Stories:** US-004, US-005, US-006
+**Stories:** US-005, US-006
 
 Flow:
 1. Log in on mobile device to start inventory task
 2. Scan barcodes to count stock or receive shipments
 3. System tracks counts and flags discrepancies
 4. Complete task and submit for manager review
-5. Generate reports for trend analysis
 
 ## 4. Design Decisions
 
